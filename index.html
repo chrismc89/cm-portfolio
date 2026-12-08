@@ -63,6 +63,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .hero h1{font-size:clamp(40px,4.6vw,60px);font-weight:800;line-height:1.04;margin:6px 0 24px}
 .hero h1 em{font-style:normal;color:var(--blue);display:block}
 .hero-lead{font-size:18px;line-height:1.6;max-width:560px;margin-bottom:32px}
+.hero-pill{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin-bottom:18px;padding:5px 14px 5px 6px;background:#fff;border:1px solid var(--border);border-radius:999px;font-size:13px;font-weight:600;color:var(--slate);transition:border-color .16s,color .16s}
+.hero-pill:hover{border-color:var(--primary);color:var(--primary)}
+.hero-pill .hp-new{flex-shrink:0;background:var(--primary);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.hero-pill .icon{width:14px;height:14px}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:28px}
 .hero-meta{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--text)}
 .hero-meta span,.hero-meta a{display:inline-flex;align-items:center;gap:7px}
@@ -208,6 +212,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .case-callout p{font-size:15px;max-width:68ch}
 .cc-cta{color:var(--primary);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .case-callout:hover .cc-cta{text-decoration:underline;text-underline-offset:4px}
+.case-strip{margin-top:24px;background:#fff;border-color:var(--border);border-left:4px solid var(--primary)}
 
 /* Enterprise impact */
 .impact-head h2 span{color:var(--primary);display:block}
@@ -356,6 +361,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <div class="hero-grid">
       <div>
+        <a class="hero-pill" href="/work/agentic-pmo.html"><span class="hp-new">New</span>Case study: piloting an agentic PMO <svg class="icon"><use href="#i-arrow"/></svg></a>
         <span class="overline">Senior Program Manager &nbsp;|&nbsp; AI + Cloud</span>
         <h1>I deliver complex technology programs. <em>And I build, too.</em></h1>
         <p class="hero-lead">15+ years leading complex, cross-functional technology delivery, with hands-on AI and cloud builds that help me understand what engineering teams actually ship.</p>
@@ -436,6 +442,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       </article>
 
     </div>
+    <a class="case-callout case-strip" href="/work/agentic-pmo.html">
+      <div>
+        <span class="overline">Latest case study</span>
+        <h3>How I piloted an agentic PMO with Vesalta Delivery</h3>
+        <p>Scheduled agents write a daily risk brief, and every claim is checked against cited evidence. It passed a 10-day operational exit test on test projects, with no client data.</p>
+      </div>
+      <span class="cc-cta">Read the case study <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span>
+    </a>
   </div>
 </section>
 
