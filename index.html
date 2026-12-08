@@ -196,8 +196,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 
 /* Philosophy */
 .philo{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--border);border-radius:var(--radius)}
-.philo div{padding:32px;display:flex;gap:18px}
-.philo div+div{border-left:1px solid var(--border)}
+.philo>div{padding:32px;display:flex;gap:18px}
+.philo>div+div{border-left:1px solid var(--border)}
 .philo .icon{width:34px;height:34px;color:var(--primary);stroke-width:1.5}
 .philo h3{font-size:17px;margin-bottom:4px}
 .philo p{font-size:15px}
@@ -275,7 +275,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .sys-mid{max-width:none;flex-direction:row}
   .sys-arrow{transform:rotate(90deg)}
   .philo{grid-template-columns:1fr}
-  .philo div+div{border-left:0;border-top:1px solid var(--border)}
+  .philo>div+div{border-left:0;border-top:1px solid var(--border)}
   .about-grid{grid-template-columns:1fr;gap:32px}
 }
 @media (max-width:860px){
