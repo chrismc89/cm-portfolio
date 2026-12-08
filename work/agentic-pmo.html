@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic PMO: a case study | Christopher McCourt</title>
+<meta name="description" content="How I piloted a scheduled, agentic PMO that writes a daily delivery brief, with guardrails that check each claim against cited evidence and withhold narratives that fail.">
+<link rel="canonical" href="https://portfolio.cmccourt.net/work/agentic-pmo.html">
+<meta property="og:title" content="Agentic PMO: a case study | Christopher McCourt">
+<meta property="og:description" content="How I piloted a scheduled, agentic PMO that writes a daily delivery brief, with guardrails that check each claim against cited evidence and withhold narratives that fail.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://portfolio.cmccourt.net/work/agentic-pmo.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#006B6B;--primary-hover:#005858;--teal:#009090;
+  --navy:#0F172A;--slate:#1E293B;--text:#475569;--muted:#94A3B8;
+  --background:#F0F4F8;--surface:#FFFFFF;--border:#E2E8F0;
+  --success:#15803D;--success-bg:#DCFCE7;--amber:#C85A00;--amber-bg:#FFF3E0;
+  --blue:#3B82F6;--context-blue:#EAF4FF;--delivery-teal:#E8F7F4;--purple:#6D28D9;
+  --radius:16px;--wrap:min(1440px,calc(100% - 64px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--background);font-size:16px;line-height:1.56;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:var(--wrap);margin-inline:auto}
+h1,h2,h3{color:var(--navy);line-height:1.12;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3vw,34px);font-weight:750}
+h3{font-size:17px;font-weight:700}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.skip-link{position:absolute;left:12px;top:-48px;z-index:100;background:var(--primary);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;transition:top .16s ease}
+.skip-link:focus{top:12px}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:8px;font-weight:600;font-size:15px;transition:background .16s,color .16s,border-color .16s}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-secondary{border:1.5px solid var(--primary);color:var(--primary);background:transparent}
+.btn-secondary:hover{background:var(--delivery-teal)}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--navy);font-size:18px}
+.brand-mark{font-weight:800;font-size:24px;letter-spacing:-.06em;color:var(--primary)}
+.nav-links{display:flex;gap:34px;list-style:none;font-size:15px;font-weight:500;color:var(--slate)}
+.nav-links a{padding:6px 0;border-bottom:2px solid transparent;transition:border-color .16s}
+.nav-links a:hover,.nav-links a[aria-current]{border-color:var(--primary);color:var(--primary)}
+.nav-right{display:flex;align-items:center;gap:14px}
+.icon-link{width:40px;height:40px;display:grid;place-items:center;border-radius:8px;color:var(--slate)}
+.icon-link:hover{background:var(--background);color:var(--primary)}
+.menu-btn{display:none;background:none;border:0;width:44px;height:44px;color:var(--navy);cursor:pointer}
+
+/* Case study column */
+.col{width:min(860px,calc(100% - 40px));margin-inline:auto;padding:56px 0 24px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill-ok{color:var(--success);background:var(--success-bg)}
+.pill-info{color:#1D4ED8;background:#EAF1FF}
+.pill-wip{color:var(--amber);background:var(--amber-bg)}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.06;margin:18px 0 20px}
+h1 em,h2 em{font-style:normal}
+h1 em{color:var(--blue)}
+h2 em{color:var(--primary)}
+h2{margin-bottom:14px}
+p{margin-bottom:14px}
+.intro{font-size:18px;line-height:1.6;max-width:62ch}
+.col section{margin-top:56px}
+.col a.inline{color:var(--primary);font-weight:600}
+.note{font-size:14px;color:var(--text)}
+.disclosure{margin-top:16px;font-size:14px;font-weight:600;color:var(--navy)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.stat{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--primary);border-radius:14px;padding:18px 16px}
+.stat b{display:block;font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.1;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:13px;line-height:1.45}
+
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:22px 0 14px;list-style:none}
+.node{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:13px;line-height:1.45;position:relative}
+.node b{display:block;font-size:14px;color:var(--navy);margin-bottom:2px}
+.node.key{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary) inset}
+.node:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:50%;transform:translate(50%,-50%);color:var(--primary);font-size:16px}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px}
+.card h3{margin-bottom:4px}
+.card p{margin:0;font-size:15px}
+
+ul.clean{list-style:none;display:grid;gap:12px}
+ul.clean li{padding-left:22px;position:relative}
+ul.clean li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--primary)}
+ul.clean b{color:var(--navy)}
+
+.finding{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface);margin-bottom:12px}
+.finding div{padding:14px 16px;font-size:15px}
+.finding div:first-child{border-right:1px solid var(--border)}
+.finding .lab{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);font-weight:700;margin-bottom:4px}
+
+.chart{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.chart h3{margin-bottom:18px}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:end;height:200px;position:relative;margin:26px 0 8px;border-bottom:1px solid var(--border)}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar i{display:block;width:56%;background:var(--primary);border-radius:4px 4px 0 0}
+.bar b{font-size:14px;color:var(--navy);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.target{position:absolute;left:0;right:0;border-top:1.5px dashed var(--navy);opacity:.6}
+.target span{position:absolute;left:0;top:-22px;font-size:12px;font-weight:700;color:var(--navy)}
+.xl{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center;font-size:13px}
+.xl strong{display:block;color:var(--navy);font-size:14px}
+.chart table{width:100%;border-collapse:collapse;margin-top:20px;font-size:14px}
+.chart caption{text-align:left;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:6px}
+.chart th,.chart td{text-align:left;padding:7px 10px;border-top:1px solid var(--border)}
+.chart th{color:var(--navy);font-weight:600}
+.chart thead th{font-size:12px;color:var(--text)}
+
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.stack span{font-size:12px;font-weight:500;color:var(--slate);background:var(--surface);border:1px solid var(--border);padding:3px 10px;border-radius:999px}
+
+.pull{background:var(--delivery-teal);border-radius:var(--radius);padding:24px 28px;font-size:20px;font-weight:600;color:var(--navy);line-height:1.4;margin:0 0 22px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+
+footer{padding:32px 0;border-top:1px solid var(--border);font-size:13px;color:var(--muted);margin-top:56px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+@media (max-width:1199px){.nav-links{gap:22px}}
+@media (max-width:860px){
+  .nav-links,.nav-right .btn,.nav-right .icon-link{display:none}
+  .menu-btn{display:grid;place-items:center}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:#fff;padding:20px 32px 28px;border-bottom:1px solid var(--border);gap:16px}
+}
+@media (max-width:760px){
+  .stats{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr}
+  .node:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-16px;transform:translate(50%,50%)}
+  .cards,.finding{grid-template-columns:1fr}
+  .finding div:first-child{border-right:0;border-bottom:1px solid var(--border)}
+}
+@media (max-width:767px){
+  :root{--wrap:calc(100% - 40px)}
+  .col{padding-top:36px}
+  .pull{font-size:17px}
+}
+@media (max-width:479px){
+  .bars,.xl{gap:8px}
+  .stat b{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite (same symbols as the homepage) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.3-2.5-1-3.5.3-1.2.3-2.4 0-3.5 0 0-1 0-3 1.5a10.4 10.4 0 0 0-5 0C6 2 5 2 5 2c-.3 1.1-.3 2.3 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1-.8 1.6-.2.6-.3 1.2-.2 1.9v4"/><path d="M9 18c-4.5 2-5-2-7-2"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</svg>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- HEADER -->
+<header>
+  <nav class="wrap nav" aria-label="Primary">
+    <a href="/" class="brand" aria-label="Christopher McCourt home"><span class="brand-mark">CM</span>Christopher McCourt</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/#work">Projects</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/ChristopherMcCourt-Resume.pdf">Résumé</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="icon-link" href="https://github.com/chrismc89" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+      <a class="icon-link" href="https://linkedin.com/in/cmccourt" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+      <a class="btn btn-primary" href="/ChristopherMcCourt-Resume.pdf">Download Résumé <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="col">
+<div class="pills">
+  <span class="pill pill-ok">Operational exit test passed</span>
+  <span class="pill pill-wip">Grounding target still being measured</span>
+  <span class="pill pill-info">Case study · Dec 2026</span>
+</div>
+<h1>Can AI agents write a delivery brief <em>you can trust?</em></h1>
+<p class="intro">I built an agentic PMO that reads Jira every morning and writes a risk brief for each project. Then I ran it as a pilot with a pass/fail bar set before I started, and a rule that every claim in a narrative is checked against cited evidence, with failures withheld.</p>
+
+<div class="stats">
+  <div class="stat"><b>10 / 10</b><span>clean scheduled working days: the operational exit test, passed</span></div>
+  <div class="stat"><b>2 + 1</b><span>scheduled agents (Sensing, Analyst) plus an orchestrator</span></div>
+  <div class="stat"><b>57% → 85–92%</b><span>of claims passing the grounding check, before and after the fix (claim level)</span></div>
+  <div class="stat"><b>4 of 6</b><span>narratives fully grounded under the latest prompt (narrative level; first 2 of 5 measurement runs)</span></div>
+</div>
+<p class="disclosure">The pilot ran on test projects in a dedicated Jira, with no client data.</p>
+
+<section>
+  <h2>The problem. <em>Plausible isn't good enough.</em></h2>
+  <p>Language models write status summaries that sound right. In delivery work, sounding right is the risk: a confident sentence about a blocker that isn't real, or a completion figure nobody can trace, erodes trust in the whole report.</p>
+  <p>So the question I set out to answer wasn't "can an agent write a brief?" It was "can an agent write a brief where every claim points to evidence, and can I prove it runs reliably every day?"</p>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <p>Two scheduled agents and an orchestrator work with Vesalta Delivery, my risk-scoring service, which they reach through its API with a role-scoped token.</p>
+  <ol class="flow" aria-label="Daily flow">
+    <li class="node"><b>Jira</b>Work items, blockers and status for each project.</li>
+    <li class="node"><b>Sensing agent</b>Pulls each project's Jira data every morning at 06:00 Central.</li>
+    <li class="node key"><b>Vesalta Delivery</b>Scores risk with rules first, then drafts narratives and checks each claim.</li>
+    <li class="node"><b>Analyst agent</b>Ranks risk deterministically, requests narratives for the top red projects, and records why each claim passed or failed.</li>
+    <li class="node"><b>Morning brief</b>Risk level, blockers and cited narratives for the top red projects.</li>
+  </ol>
+  <p class="note">Sensing and the Analyst are deterministic. The model is used only in Vesalta Delivery's narrative step.</p>
+  <p class="note">The orchestrator schedules the runs, pauses on failure and sends alerts to Slack.</p>
+</section>
+
+<section>
+  <h2>Guardrails, <em>built in from day one</em></h2>
+  <div class="cards">
+    <div class="card"><h3>Grounding check</h3><p>Every claim in a narrative must cite a real work item or project fact. A claim that doesn't is flagged as unverified. It is a heuristic check, not a proof.</p></div>
+    <div class="card"><h3>Withhold, don't guess</h3><p>When a narrative fails its check, the system withholds it instead of showing it.</p></div>
+    <div class="card"><h3>Content filter</h3><p>Sensitive items, such as legal text, never reach the model.</p></div>
+    <div class="card"><h3>Expected-result check</h3><p>I write down what tomorrow's brief should say, then compare. It matched on every day checked so far.</p></div>
+    <div class="card"><h3>Alerts and spend limits</h3><p>Slack alerts on failed runs, pauses and budget overruns, plus a daily token cap. Typical runs use about 5% of it.</p></div>
+    <div class="card"><h3>Human approval</h3><p>Changes to where project data comes from, and data exports, need an approver. Today I am both the operator and the approver.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How I ran the pilot</h2>
+  <ul class="clean">
+    <li><b>An exit test set in advance:</b> 10 working days where both agents ran on schedule, succeeded, raised no alerts and needed no manual fixes.</li>
+    <li><b>One change at a time:</b> each fix shipped alone as a tagged release, with a backup taken first. I then checked it on the next scheduled run before the next change.</li>
+    <li><b>A freeze while measuring:</b> no deploys during the final stretch, only planned Jira changes to test that the agents picked them up.</li>
+    <li><b>A written log:</b> every run, change and finding, plus numbered decision records for the go/no-go calls.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What the pilot <em>found</em></h2>
+  <p>The agents ran cleanly every day. The interesting findings came from the guardrails catching problems.</p>
+  <div class="finding"><div><span class="lab">Symptom</span>One project's narrative was withheld most days.</div><div><span class="lab">Cause and fix</span>The content filter read "settlement" (a payments term) as legal text, so the model never saw a key blocker. I narrowed the rule; the next run used it correctly.</div></div>
+  <div class="finding"><div><span class="lab">Symptom</span>A project's completion figure stopped changing.</div><div><span class="lab">Cause and fix</span>A one-off file upload had silently taken over the project's totals. I gave ownership back to the live Jira feed and added an alert so it can't happen quietly again.</div></div>
+  <div class="finding"><div><span class="lab">Symptom</span>Status sentences kept failing the grounding check.</div><div><span class="lab">Cause and fix</span>The model had no way to cite project-level figures such as completion and risk level. I made those facts citable, and claim pass rates rose from 57% to 85–92%.</div></div>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <div class="chart">
+    <h3>Share of narratives fully grounded, by prompt version</h3>
+    <div class="bars" aria-hidden="true">
+      <div class="target" style="bottom:50%"><span>Target 50%</span></div>
+      <div class="bar"><b>19%</b><i style="height:19%"></i></div>
+      <div class="bar"><b>20%</b><i style="height:20%"></i></div>
+      <div class="bar"><b>17%</b><i style="height:17%"></i></div>
+      <div class="bar"><b>67%</b><i style="height:67%"></i></div>
+    </div>
+    <div class="xl" aria-hidden="true">
+      <span><strong>v3.0</strong>3 of 16</span>
+      <span><strong>v3.1</strong>2 of 10</span>
+      <span><strong>v3.2</strong>1 of 6</span>
+      <span><strong>v3.3</strong>4 of 6</span>
+    </div>
+    <table>
+      <caption>Same data as a table</caption>
+      <thead><tr><th scope="col">Prompt version</th><th scope="col">Share fully grounded</th><th scope="col">Narratives</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">v3.0</th><td>19%</td><td>3 of 16</td></tr>
+        <tr><th scope="row">v3.1</th><td>20%</td><td>2 of 10</td></tr>
+        <tr><th scope="row">v3.2</th><td>17%</td><td>1 of 6</td></tr>
+        <tr><th scope="row">v3.3</th><td>67%</td><td>4 of 6</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:14px">Target: at least 50% fully grounded. Small samples. The v3.3 figure covers the first two of five measurement runs. The pilot used test projects in a dedicated Jira, with no client data.</p>
+  </div>
+  <p style="margin-top:18px">The low early numbers are the point. The check did its job: it refused to pass weak output. I fixed the causes one at a time instead of loosening the check.</p>
+</section>
+
+<section>
+  <h2>How it was built. <em>Agents wrote the code.</em></h2>
+  <p>AI coding agents (Claude Code, Kiro and Cursor) wrote the code. I set the design, the rules and the acceptance tests, and I reviewed every change through pull requests before it shipped.</p>
+  <div class="stack" aria-label="Tech stack"><span>AWS</span><span>MCP</span><span>FastAPI</span><span>Python</span><span>Jira</span><span>Slack</span><span>Claude Code</span><span>Kiro</span><span>Cursor</span></div>
+</section>
+
+<section>
+  <h2>What's next</h2>
+  <ul class="clean">
+    <li>Finish the measurement window for the latest prompt, aiming for at least half of narratives fully grounded.</li>
+    <li>A real-data readiness check before any live project data is used.</li>
+    <li>A console for the brief, audit trail and approvals.</li>
+    <li>Communications and intake agents, and a Historian reader that brings past decisions into today's brief (Vesalta Context).</li>
+  </ul>
+</section>
+
+<section>
+  <p class="pull">"I'd run a team's AI adoption the way I ran this pilot: a pass/fail bar set up front, guardrails that catch weak output, and one measured change at a time."</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="/#contact">Get in touch <svg class="icon"><use href="#i-arrow"/></svg></a>
+    <a class="btn btn-secondary" href="/#work">More projects</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Christopher McCourt</span><span>Nashville, TN · chris@cmccourt.net</span></div></footer>
+
+<script>
+// Mobile menu
+const btn=document.querySelector('.menu-btn'),links=document.getElementById('navLinks');
+btn.addEventListener('click',()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+</script>
+</body>
+</html>
