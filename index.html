@@ -201,6 +201,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .philo .icon{width:34px;height:34px;color:var(--primary);stroke-width:1.5}
 .philo h3{font-size:17px;margin-bottom:4px}
 .philo p{font-size:15px}
+.case-callout{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:20px;background:var(--delivery-teal);border:1px solid #C6EAE2;border-radius:var(--radius);padding:24px 28px;transition:transform .16s ease,box-shadow .16s ease}
+.case-callout:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(15,23,42,.07)}
+.case-callout .overline{margin-bottom:6px}
+.case-callout h3{font-size:19px;margin-bottom:6px}
+.case-callout p{font-size:15px;max-width:68ch}
+.cc-cta{color:var(--primary);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.case-callout:hover .cc-cta{text-decoration:underline;text-underline-offset:4px}
 
 /* Enterprise impact */
 .impact-head h2 span{color:var(--primary);display:block}
@@ -289,6 +296,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .sys-panel{padding:24px}
   .cta{padding:40px 24px}
   .quote{font-size:17px}
+  .case-callout{flex-direction:column;align-items:flex-start;gap:16px;padding:22px 20px}
 }
 @media (max-width:479px){.proof,.grid-4{grid-template-columns:1fr 1fr}.proof-card{flex-direction:column;align-items:flex-start;padding:16px}}
 </style>
@@ -493,6 +501,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div><svg class="icon"><use href="#i-sliders"/></svg><div><h3>Deterministic before probabilistic.</h3><p>Rules first. AI where useful.</p></div></div>
       <div><svg class="icon"><use href="#i-users"/></svg><div><h3>Human accountability throughout.</h3><p>AI augments judgment, not responsibility.</p></div></div>
     </div>
+    <a class="case-callout" href="/work/agentic-pmo.html">
+      <div>
+        <span class="overline">Case study · Dec 2026</span>
+        <h3>These principles, put to work: piloting an agentic PMO</h3>
+        <p>A pass/fail bar set before the pilot, guardrails that withhold narratives that fail a grounding check, and one change at a time. It passed its 10-day operational exit test on test projects, with no client data.</p>
+      </div>
+      <span class="cc-cta">Read the case study <svg class="icon" style="width:16px;height:16px"><use href="#i-arrow"/></svg></span>
+    </a>
   </div>
 </section>
 
